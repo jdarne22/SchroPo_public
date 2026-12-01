@@ -6,13 +6,13 @@ import numpy as np
 import os
 import tomllib
 
-M_stars_str = '1e1'
-a_stars_str = '3.85'
-segue1 = False
+M_stars_str = '1e2'
+a_stars_str = '0.001'
+segue1 = True
 N = 256
 
 if segue1:
-	simName = f"haloTest/haloTest_S1_{M_stars_str}_plummer_{N}"
+	simName = f"haloTest/Segue_1/haloTest_S1_{M_stars_str}_plummer_astars_{a_stars_str}_{N}"
 
 else:
 	simName = f"haloTest/Dyn_friction/5Kpc/haloTest_{M_stars_str}_plummer_a{a_stars_str}_{N}"
@@ -93,14 +93,15 @@ def Plot_Density_Profiles(d):
 							else np.nan
 							for i in range(1, len(bins))])
 
-	rho_plum = rho_Plummer(r_cent)
+	r_stars = np.logspace(np.log10(a_stars/10), np.log10(r_max), 100)
+	rho_plum = rho_Plummer(r_stars)
 	rho_nfw  = to_cpu(rho_NFW(r_cent))
 
 
 
 
 
-	return r_cent, rho_psi_prof, rho_plum, rho_nfw
+	return r_cent, r_stars, rho_psi_prof, rho_plum, rho_nfw
 
 def central_field_density(d, n_cells = 2.):
 	"""
@@ -124,14 +125,14 @@ if __name__ == "__main__":
 	d = do.MeshDataObj(simName)
 	initial_drop = 0
 	d.LoadPsi(initial_drop)
-	r_cent, rho_psi_prof, rho_plum, rho_nfw = Plot_Density_Profiles(d)
+	r_cent, r_stars, rho_psi_prof, rho_plum, rho_nfw = Plot_Density_Profiles(d)
 	rho_field_cent, r_grid, rho_psi, dx = central_field_density(d)
 
 
 	fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
 
 	ax1.loglog(r_cent, rho_psi_prof, "o-", label=r"$|\psi|^2$ (field)")
-	ax1.loglog(r_cent, rho_plum,      "--", label="Plummer (stars)")
+	ax1.loglog(r_stars, rho_plum,      "--", label="Plummer (stars)")
 	ax1.loglog(r_cent, rho_nfw,       ":", label="NFW (CDM)")
 	ax1.axvline(a_stars, color="grey", ls=":", lw=1, label=r"$a_\star$")
 	ax1.set_xlabel(r"$r$ [kpc]")
@@ -142,27 +143,27 @@ if __name__ == "__main__":
 
 	ax1.set_title("Density Profiles at T = 0")
 
-	final_drop = d.data_drops
-	d.LoadPsi(final_drop)
-	r_cent, rho_psi_prof, rho_plum, rho_nfw = Plot_Density_Profiles(d)
-	rho_field_cent, r_grid, rho_psi, dx = central_field_density(d)
+	# final_drop = d.data_drops
+	# d.LoadPsi(final_drop)
+	# r_cent, r_stars, rho_psi_prof, rho_plum, rho_nfw = Plot_Density_Profiles(d)
+	# rho_field_cent, r_grid, rho_psi, dx = central_field_density(d)
 	
-	ax2.loglog(r_cent, rho_psi_prof, "o-", label=r"$|\psi|^2$ (field)")
-	ax2.loglog(r_cent, rho_plum,      "--", label="Plummer (stars)")
-	ax2.loglog(r_cent, rho_nfw,       ":", label="NFW (CDM)")
-	ax2.axvline(a_stars, color="grey", ls=":", lw=1, label=r"$a_\star$")
-	ax2.set_xlabel(r"$r$ [kpc]")
-	ax2.set_ylabel(r"$\rho$ [$M_\odot\,\mathrm{kpc}^{-3}$]")
+	# ax2.loglog(r_cent, rho_psi_prof, "o-", label=r"$|\psi|^2$ (field)")
+	# ax2.loglog(r_stars, rho_plum,      "--", label="Plummer (stars)")
+	# ax2.loglog(r_cent, rho_nfw,       ":", label="NFW (CDM)")
+	# ax2.axvline(a_stars, color="grey", ls=":", lw=1, label=r"$a_\star$")
+	# ax2.set_xlabel(r"$r$ [kpc]")
+	# ax2.set_ylabel(r"$\rho$ [$M_\odot\,\mathrm{kpc}^{-3}$]")
 
-	ax2.axhline(rho_field_cent, color="blue", ls=":", lw=1, label=r"$\rho_\psi = {:.2e}$".format(rho_field_cent))
-	ax2.axhline(rho_Plummer(0.), color="orange", ls="--", lw=1, label=r"$\rho_\star = {:.2e}$".format(rho_Plummer(0.)))
+	# ax2.axhline(rho_field_cent, color="blue", ls=":", lw=1, label=r"$\rho_\psi = {:.2e}$".format(rho_field_cent))
+	# ax2.axhline(rho_Plummer(0.), color="orange", ls="--", lw=1, label=r"$\rho_\star = {:.2e}$".format(rho_Plummer(0.)))
 
 	Tf = d.Tf
 
-	ax2.set_title("Density Profiles at T = " + str(int(Tf)))
+	#ax2.set_title("Density Profiles at T = " + str(int(Tf)))
 
 	ax1.legend()
-	ax2.legend()
+	#ax2.legend()
 
 	plt.tight_layout()
 	plt.savefig(f"/home/jdarne1/Eberhardt_Massive_Stars/SchroPo_public/Data/{simName}/density_profiles.png", dpi=150)

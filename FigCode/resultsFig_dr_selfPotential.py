@@ -12,7 +12,7 @@ import mathUtils as mu
 import matplotlib.pyplot as plt
 
 simNames = [
-"simAll/eri_II/physTest1a_1e6_plummer_256_high_order",
+"simAll/eri_II/physTest1a_1e6_plummer_256_2",
 "simAll/eri_II/physTest1a_2e6_plummer_256_2",
 "simAll/eri_II/physTest1a_3e6_plummer_256",
 "simAll/eri_II/physTest1a_1e7_plummer_256",
@@ -24,6 +24,7 @@ labels = ['Eri II 1e6 M$_\odot$',
           'Eri II 1e7 M$_\odot$',
 		  'Eri II massless'
           ]
+
 colors = ['r','g','b','c','m','y']
 R_halves = [
   0.3,
@@ -32,6 +33,9 @@ R_halves = [
   0.3,
   0.3
   ]
+
+N = 256
+
 M_stars = [
   1e6,
   2e6,
@@ -325,7 +329,7 @@ def Main():
 	fo.SetTitle("Heating in halo")
 	fo.legend(fontsize = 16)
 
-	fo.Save("../Data/simAll/eri_II/solitonHeatingHalo_selfPotential_0.5_2")
+	fo.Save("../Data/simAll/eri_II/solitonHeatingHalo_selfPotential_0.5_3")
 
 	fo.show()
 

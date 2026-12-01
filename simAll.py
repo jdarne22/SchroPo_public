@@ -26,8 +26,8 @@ import Solvers.mesh_solver_vect as MS
 # - physTest1b: ics1a, fraction 0.5
 # - need to test physTest1a with old update
 
-M_stars_str = '1e6'
-a_stars_str = '0.005'
+M_stars_str = '1e2'
+a_stars_str = '0.001'
 N = 256
 n_stars_str = '1e4'
 

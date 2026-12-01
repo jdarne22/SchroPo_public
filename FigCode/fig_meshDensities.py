@@ -8,7 +8,7 @@ import numpy as np
 
 # simName = "ics_2_5m22"
 # simName = "solitonData_light"
-simName = "haloTest/eri_II/haloTest_2e6_plummer_256_2"
+simName = "haloTest/Segue_1/haloTest_S1_1e2_plummer_astars_0.001_256"
 
 
 def GetCenterOfMass(rho):

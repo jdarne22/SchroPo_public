@@ -6,7 +6,7 @@ import mathUtils as mu
 import matplotlib.pyplot as plt 
 import numpy as np 
 
-simName = 'starTest/Segue_1/starTest_S1_1e6_plummer_astars_0.005_256'
+simName = 'starTest/Segue_1/starTest_S1_1e2_plummer_astars_0.001_256'
 
 
 def PlotStuff(d):

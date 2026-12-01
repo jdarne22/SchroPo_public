@@ -23,8 +23,8 @@ import re
 # mestTest2 - control test
 # meshTest2b - use new update rule
 
-M_stars_str = '1e6'
-a_stars_str = '0.005'
+M_stars_str = '1e2'
+a_stars_str = '0.001'
 N = 256
 
 

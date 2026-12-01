@@ -9,8 +9,8 @@ from scipy.optimize import brentq
 # simNames = ["simAll/Dyn_friction/5Kpc/physTest1a_1e1_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_1e2_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_1e3_plummer_a3.85_Np_1e2_256",
 # 			"simAll/Dyn_friction/5Kpc/physTest1a_1e4_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_1e5_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_1e6_plummer_a3.85_Np_1e2_256", 
 # 			"simAll/Dyn_friction/5Kpc/physTest1a_1e7_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_5e7_plummer_a3.85_Np_1e2_256", "simAll/Dyn_friction/5Kpc/physTest1a_1e9_plummer_a3.85_Np_1e2_256"]
-simNames = ["simAll/eri_II/physTest1a_massless_256", "simAll/eri_II/physTest1a_1e6_plummer_256", "simAll/eri_II/physTest1a_2e6_plummer_256_2", "simAll/eri_II/physTest1a_3e6_plummer_256", "simAll/eri_II/physTest1a_1e7_plummer_256"]
-simNames = ["simAllTest/Segue_1/physTest1a_S1_1e6_plummer_astars_0.005_256"]
+#simNames = ["simAll/eri_II/physTest1a_massless_256", "simAll/eri_II/physTest1a_1e6_plummer_256_2", "simAll/eri_II/physTest1a_2e6_plummer_256_2", "simAll/eri_II/physTest1a_3e6_plummer_256", "simAll/eri_II/physTest1a_1e7_plummer_256"]
+simNames = ['starTest/Segue_1/starTest_S1_1e2_plummer_astars_0.001_256']
 
 colors = ['r','b','g','c','m','y','k', 'orange', 'purple', 'brown', 'pink', 'gray', 'olive', 'cyan']
 #labels = [r'Mp = $10^{-1} M_\odot$', r'Mp = $1 M_\odot$', r'Mp = $10 M_\odot$', r'Mp = $10^2 M_\odot$',r'Mp = $10^3 M_\odot$', r'Mp = $10^4 M_\odot$', r'Mp = $10^5 M_\odot$', r'Mp = $5\times10^5 M_\odot$', r'Mp = $10^7 M_\odot$']
@@ -77,7 +77,7 @@ def PlotHalfLightRadius(d, fo, j, fo2, max_R, Show_T_Equality):
 	if Show_T_Equality:
 		diff = dm_enclosed_mass - stellar_enclosed_mass
 		cross = np.where(diff[:-1] * diff[1:] <= 0)[0]
-		if len(cross) > 0:
+		if len(cross) > 0 and j != 0:
 			k = cross[0]
 			time_when_equity = brentq(lambda tt: np.interp(tt, t, diff), t[k], t[k + 1]) if diff[k] != diff[k + 1] else t[k]
 		else:
@@ -127,7 +127,7 @@ if __name__ == "__main__":
 	fo.legend(fontsize = 12)
 	fo.SetTitle(r'Half-light radius', fontsize = 18)
 	fo.show()
-	fo.save(d.dataDir + '/halflightradius')
+	fo.save(d.dataDir + 'halflightradius')
 
 	fo2.SetYLabel(r'$COM$')
 	fo2.SetXLabel(r'$t$')
